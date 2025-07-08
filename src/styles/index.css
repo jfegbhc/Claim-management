@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: rgb(157, 34, 53);
+  --secondary-color: rgb(134, 38, 51);
+}
+
+body {
+  margin: 0;
+}
+
+/* Personalized Classes*/
+
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+}
+
+.primary-color {
+  color: var(--primary-color);
+}
+
+.secondary-color {
+  color: var(--secondary-color);
+}
+
+.btn-bhc {
+  background-color: rgb(157, 34, 53);
+  color: white;
+}
+
+.btn-bhc:hover {
+  background-color: rgba(157, 34, 53, 70%);
+  color: white;
+}
