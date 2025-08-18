@@ -1,0 +1,36 @@
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_40_11)">
+<rect width="1440" height="1024" fill="#9D2235"/>
+<g filter="url(#filter0_i_40_11)">
+<path d="M1601.82 853.817C1638.2 986.382 1663.63 1213.29 1522.49 1224.7C1421.04 1232.9 1477.96 1115.13 1410.02 1087.28C1383.96 1076.6 1337.05 1059.64 1249.82 1097.38C939.023 1231.82 901.25 1082.58 934.841 1015.4C994.845 895.405 1294.95 955.332 1319.84 766.971C1347.56 557.294 1565.44 721.252 1601.82 853.817Z" fill="#76232F"/>
+</g>
+<g filter="url(#filter1_i_40_11)">
+<path d="M-214.232 832.054C-130.741 690.638 85.155 699.004 240.762 773.433C433.698 904.135 513.109 1169.62 370.558 1241.69C178.438 1286.38 226.405 1108.7 99.4338 1002.4C-20.8759 901.686 -204.986 1075.33 -214.232 832.054Z" fill="#76232F"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_40_11" x="924.802" y="666.739" width="705.532" height="558.371" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="35"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_40_11"/>
+</filter>
+<filter id="filter1_i_40_11" x="-214.232" y="720.688" width="657.547" height="528.073" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="35"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_40_11"/>
+</filter>
+<clipPath id="clip0_40_11">
+<rect width="1440" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>

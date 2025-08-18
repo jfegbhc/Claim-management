@@ -11,23 +11,20 @@ type State = {
 };
 
 const initialState: State = {
-  authentication: "not-authenticated",
+  authentication: "authenticated",
   uid: null,
   email: null,
   displayName: null,
   errorMessage: null,
-}
+};
 
 type Action = {
   authenticate: (credentials: object) => void;
   deauthenticate: () => void;
 };
 
-
-export const useAuthStore = create< State & Action >((set) => ({
+export const useAuthStore = create<State & Action>((set) => ({
   ...initialState,
-
-  authenticate: (credentials) => set(() =>({...credentials,authentication:'authenticated'})),
+  authenticate: (credentials) => set(() => ({ ...credentials, authentication: "authenticated" })),
   deauthenticate: () => set(initialState),
-  
 }));

@@ -1,15 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
+  --bg-primary: #faf9f9;
   --primary-color: rgb(157, 34, 53);
   --secondary-color: rgb(134, 38, 51);
 }
 
-body {
-  margin: 0;
+@layer utilities {
+  .light {
+    background-color: #faf9f9;
+  }
+  
 }
+
+@layer base {
+    body{
+      @apply bg-[var(--bg-primary)] m-0
+    }
+}
+
 
 /* Personalized Classes*/
 
@@ -37,4 +46,9 @@ body {
 .btn-bhc:hover {
   background-color: rgba(157, 34, 53, 70%);
   color: white;
+}
+
+.primary-text {
+  color: var(--primary-color);
+  font-weight: bold;
 }
