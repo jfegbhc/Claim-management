@@ -1,9 +1,10 @@
+import PageTitle from "@/components/common/PageTitle";
 import { PageLayout } from "../../layouts";
 
 export const Agenda = () => {
   return (
     <PageLayout>
-      <div>Agenda</div>
+      <PageTitle text="Agenda" />
     </PageLayout>
   );
 };

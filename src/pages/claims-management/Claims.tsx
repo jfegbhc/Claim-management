@@ -1,9 +1,10 @@
-import { PageLayout } from "../../layouts"
+import PageTitle from "@/components/common/PageTitle";
+import { PageLayout } from "../../layouts";
 
 export const Claims = () => {
   return (
     <PageLayout>
-        <div>Esta es la pagina principal</div>
+      <PageTitle text="Demandas" />
     </PageLayout>
-  )
-}
+  );
+};
