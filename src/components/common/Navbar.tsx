@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import clsx from "clsx";
 import User from "@/assets/icons/user";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useAuthStore } from "@/store/auth/auth.store";
 
 interface INavbarItemProps {
   label?: string;
@@ -29,12 +30,17 @@ function NavbarItem({ label, onClick, isActive = false, children }: INavbarItemP
 }
 
 export default function Navbar() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isHovered, setIsHovered] = useState(true);
   const [isUserClicked, setIsUserClicked] = useState(false);
-
+  const {deauthenticate} = useAuthStore();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
+  const logout = () => {
+    navigate("/auth/login");
+    deauthenticate();
+    // Otra lógica de salida de sesión
+  };
   return (
     <div
       onMouseEnter={() => setIsHovered(true)}
@@ -72,8 +78,10 @@ export default function Navbar() {
                 <User />
               </PopoverTrigger>
               {isUserClicked && (
-                <PopoverContent className="mt-5 z-2000">
-                  <div>Salir</div>
+                <PopoverContent className="mt-5 z-2000 w-25">
+                  <button className="cursor-pointer w-full" onClick={() => logout()}>
+                    Salir
+                  </button>
                 </PopoverContent>
               )}
             </Popover>

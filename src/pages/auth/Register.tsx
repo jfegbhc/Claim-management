@@ -1,7 +1,6 @@
 import { FormLayout } from "./layout/FormLayout";
 
 import "./auth.css";
-import "../../styles/index.css";
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import { Button } from "../../components/common/Button";
@@ -30,7 +29,7 @@ export const Register = () => {
       <div className="background-red flex-2"> </div>
       <div className="flex-2 flex justify-center items-center pr-4 pl-4 animate__animated animate__fadeIn">
         <FormLayout subtitle="Gestor de Demandas">
-          <form className="flex flex-col gap-3" onSubmit={handleSubmit(()=>console.log('hola'))}>
+          <form className="flex flex-col gap-3" onSubmit={handleSubmit(() => console.log("hola"))}>
             <TextBox
               control={control}
               errors={errors}

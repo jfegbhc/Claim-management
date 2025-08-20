@@ -1,16 +1,16 @@
 .background-red {
-  background-color: aqua;
-  background-image: url('../../assets/images/background-red.svg');
+
+  background-image: url('/images/background-red.svg');
   background-size: cover;
   width: 100%;
   height: 100vh;
 }
 
 .form-container {
-  border-width: 2px;
+  border-width: 1px rgba(0,0,0,0.5);
   border-radius: 10px;
   border-color: rgba(51, 45, 45, 0.25);
-  box-shadow: 0px 0px 10px rgba(0,0,0,0.5) ;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.1) ;
   padding:  30px ;
   width: 24rem;
   height: fit-content;

@@ -7,7 +7,7 @@ import { CasesByPriority } from "@/pages/dashboard/components/charts/CasesByPrio
 export const Dashboard = () => {
   return (
     <PageLayout>
-      <PageTitle text="Dashboard" />
+      <PageTitle text="Dashboard"><div></div></PageTitle>
       <div className="grid grid-cols-2 gap-5 my-10">
         <CasesByStatus />
         <CasesByPriority />

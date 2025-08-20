@@ -3,9 +3,10 @@ import { cn } from "@/lib/utils";
 interface IPageTitleProps {
   text: string;
   className?: string;
+  children?:React.ReactNode;
 }
 
-export default function PageTitle({ text, className }: IPageTitleProps) {
+export default function PageTitle({ text, className, children }: IPageTitleProps) {
   return (
     <div
       className={cn(
@@ -15,6 +16,9 @@ export default function PageTitle({ text, className }: IPageTitleProps) {
     >
       <div className="bg-white h-auto w-[20%] m-5 z-5 rounded-lg flex items-center justify-start px-5">
         <h1 className="font-bold text-3xl z-10">{text}</h1>
+      </div>
+      <div>
+        {children}
       </div>
       <img
         src="/images/bg-title.svg"

@@ -16,6 +16,13 @@
     @apply bg-[var(--bg-primary)] m-0;
   }
 
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
   :root {
     --bg-primary: #faf9f9;
     --primary-color: rgb(157, 34, 53);
@@ -63,42 +70,8 @@
   }
 }
 
-/* Personalized Classes*/
-
-.bg-primary {
-  background-color: var(--primary-color);
-}
-
-.bg-secondary {
-  background-color: var(--secondary-color);
-}
-
-.primary-color {
-  color: var(--primary-color);
-}
-
-.secondary-color {
-  color: var(--secondary-color);
-}
-
-.btn-bhc {
-  background-color: rgb(157, 34, 53);
-  color: white;
-}
-
-.btn-bhc:hover {
-  background-color: rgba(157, 34, 53, 70%);
-  color: white;
-}
-
-.primary-text {
-  color: var(--primary-color);
-  font-weight: bold;
-}
-
-/* ---break---*/
-
 @theme inline {
+ --txt-danger-color:rgb(160, 22, 7);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -172,13 +145,38 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* ---break---*/
+/* Personalized Classes*/
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+}
+
+.primary-color {
+  color: var(--primary-color);
+}
+
+.secondary-color {
+  color: var(--secondary-color);
+}
+
+.btn-bhc {
+  background-color: rgb(157, 34, 53);
+  color: white;
+  border-radius: 20px;
+  min-height: 35px;
+}
+
+.btn-bhc:hover {
+  background-color: rgba(157, 34, 53, 70%);
+  color: white;
+  cursor: pointer;
+}
+
+.primary-text {
+  color: var(--primary-color);
+  font-weight: bold;
 }

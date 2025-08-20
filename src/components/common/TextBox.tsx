@@ -33,7 +33,7 @@ export default function TextBox<T extends FieldValues>({
   const error = errors[name as string];
 
   return (
-    <div className={`flex flex-col relative h-15 w-full`}>
+    <div className={`flex flex-col relative h-auto w-full`}>
       {label && (
         <label
           htmlFor={name as string}
@@ -60,7 +60,7 @@ export default function TextBox<T extends FieldValues>({
         )}
       />
 
-      {error?.message && <p>{String(error.message)}</p>}
+      {error?.message && <p className="text-[var(--txt-danger-color)]">{String(error.message)}</p>}
     </div>
   );
 }

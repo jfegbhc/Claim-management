@@ -11,7 +11,7 @@ type State = {
 };
 
 const initialState: State = {
-  authentication: "authenticated",
+  authentication: "not-authenticated",
   uid: null,
   email: null,
   displayName: null,
