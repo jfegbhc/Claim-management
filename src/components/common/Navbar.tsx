@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import clsx from "clsx";
+import User from "@/assets/icons/user";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 interface INavbarItemProps {
-  label: string;
+  label?: string;
   isActive?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
+  children?: React.ReactNode;
 }
 
-function NavbarItem({ label, onClick, isActive = false }: INavbarItemProps) {
+function NavbarItem({ label, onClick, isActive = false, children }: INavbarItemProps) {
   return (
     <li
       onClick={onClick}
@@ -16,7 +19,8 @@ function NavbarItem({ label, onClick, isActive = false }: INavbarItemProps) {
         "bg-neutral-400/40": isActive,
       })}
     >
-      <span className="relative z-10">{label}</span>
+      <span className="relative z-10">{label || children}</span>
+
       {!isActive && (
         <span className="absolute top-0 left-0 w-px h-px bg-neutral-400/40 rounded-full z-0 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-600 ease-out group-hover:w-[300%] group-hover:h-[300%]"></span>
       )}
@@ -26,12 +30,20 @@ function NavbarItem({ label, onClick, isActive = false }: INavbarItemProps) {
 
 export default function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
+  const [isUserClicked, setIsUserClicked] = useState(false);
 
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
   return (
-    <div onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="sticky top-0 z-1000">
+    <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setIsUserClicked(false);
+      }}
+      className="sticky top-0 z-1000"
+    >
       {/* Zona activadora */}
       <div className="h-5 w-full bg-transparent" />
       <nav
@@ -47,12 +59,26 @@ export default function Navbar() {
           <img className="w-10 h-10" src="/images/isotipo-red.webp" alt="isotipo" />
           <img className="h-10" src="/images/logotipo-red.webp" alt="logotipo" />
         </div>
+
         <ul className="flex gap-8">
           <NavbarItem label="Dashboard" onClick={() => navigate("/panel")} isActive={pathname == "/panel"} />
           <NavbarItem label="Demandas" onClick={() => navigate("/demandas")} isActive={pathname == "/demandas"} />
           <NavbarItem label="Agenda" onClick={() => navigate("/agenda")} isActive={pathname == "/agenda"} />
         </ul>
-        <div />
+        <div className="list-none">
+          <NavbarItem isActive={isHovered && isUserClicked} onClick={() => setIsUserClicked(true)}>
+            <Popover>
+              <PopoverTrigger>
+                <User />
+              </PopoverTrigger>
+              {isUserClicked && (
+                <PopoverContent className="mt-5 z-2000">
+                  <div>Salir</div>
+                </PopoverContent>
+              )}
+            </Popover>
+          </NavbarItem>
+        </div>
       </nav>
     </div>
   );

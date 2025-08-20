@@ -9,10 +9,10 @@ import Footer from "../components/common/Footer";
 
 export const PageLayout = ({ children }: Props) => {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="px-8">{children}</main>
+      <main className="px-8 grow">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 };
