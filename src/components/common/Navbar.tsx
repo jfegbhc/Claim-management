@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import clsx from "clsx";
-import User from "@/assets/icons/user";
+import User from "@/assets/icons/User";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useAuthStore } from "@/store/auth/auth.store";
+import { useAuth0 } from "@auth0/auth0-react";
 
 interface INavbarItemProps {
   label?: string;
@@ -32,15 +32,11 @@ function NavbarItem({ label, onClick, isActive = false, children }: INavbarItemP
 export default function Navbar() {
   const [isHovered, setIsHovered] = useState(true);
   const [isUserClicked, setIsUserClicked] = useState(false);
-  const {deauthenticate} = useAuthStore();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const logout = () => {
-    navigate("/auth/login");
-    deauthenticate();
-    // Otra lógica de salida de sesión
-  };
+  const { logout, user } = useAuth0();
+
   return (
     <div
       onMouseEnter={() => setIsHovered(true)}
@@ -72,20 +68,25 @@ export default function Navbar() {
           <NavbarItem label="Agenda" onClick={() => navigate("/agenda")} isActive={pathname == "/agenda"} />
         </ul>
         <div className="list-none">
-          <NavbarItem isActive={isHovered && isUserClicked} onClick={() => setIsUserClicked(true)}>
-            <Popover>
-              <PopoverTrigger>
+          <Popover>
+            <PopoverTrigger className="border-none">
+              <NavbarItem isActive={isHovered && isUserClicked} onClick={() => setIsUserClicked(true)}>
                 <User />
-              </PopoverTrigger>
-              {isUserClicked && (
-                <PopoverContent className="mt-5 z-2000 w-25">
-                  <button className="cursor-pointer w-full" onClick={() => logout()}>
-                    Salir
-                  </button>
-                </PopoverContent>
-              )}
-            </Popover>
-          </NavbarItem>
+              </NavbarItem>
+            </PopoverTrigger>
+
+            {isUserClicked && (
+              <PopoverContent className="mt-2 z-2000 w-auto space-y-2">
+                {user &&  <p className="font-bold">{`${(user.given_name ?? '')} ${(user.family_name ?? '')}`}</p>}
+                <button
+                  className="cursor-pointer w-full"
+                  onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
+                >
+                  Salir
+                </button>
+              </PopoverContent>
+            )}
+          </Popover>
         </div>
       </nav>
     </div>

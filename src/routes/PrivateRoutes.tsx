@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import { Claims } from "../pages/claims-management/Claims";
 import { Suspense } from "react";
 import { Dashboard } from "../pages/dashboard/Dashboard";
@@ -31,6 +31,8 @@ export default function PrivateRoutes() {
           </Suspense>
         }
       />
+
+      <Route path="/*" element={<Navigate to="/panel" replace />} />
     </Routes>
   );
 }

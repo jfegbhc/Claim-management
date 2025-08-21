@@ -2,14 +2,18 @@ import { Route, Routes } from "react-router";
 
 import PrivateRoutes from "./PrivateRoutes";
 import PublicRoutes from "./PublicRoutes";
-import { useAuthStore } from "../store/auth/auth.store";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function AppRoutes() {
-  const status = useAuthStore((state) => state.authentication);
+  const { isAuthenticated, user, isLoading } = useAuth0();
+
+  if (isLoading) {
+    return <div>Cargando sesión...</div>;
+  }
 
   return (
     <Routes>
-      {status === "authenticated" ? (
+      {isAuthenticated ? (
         <Route path="/*" element={<PrivateRoutes />} />
       ) : (
         <Route path="/*" element={<PublicRoutes />} />
