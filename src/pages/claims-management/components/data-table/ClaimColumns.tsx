@@ -41,8 +41,7 @@ export const columns: ColumnDef<IClaim>[] = [
               Copiar id
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Detalle</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setClaim(claim.demandId)}>Ver acciones</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setClaim(claim.demandId)}>Ver detalle</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
@@ -70,7 +69,7 @@ export const columns: ColumnDef<IClaim>[] = [
   },
   {
     accessorKey: "currency",
-    header: ({ column }) => <DataTableColumnHeader column={column} title="moneda" />,
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Moneda" />,
   },
   {
     accessorKey: "codeCore",
