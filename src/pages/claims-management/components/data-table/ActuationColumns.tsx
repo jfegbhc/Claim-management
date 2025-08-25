@@ -14,8 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { Checkbox } from "@/components/ui/checkbox";
-
-import { useUiStore } from "@/store/auth/ui.store";
 import type { IAction } from "@/pages/claims-management/interfaces/action";
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.

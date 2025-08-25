@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import clsx from "clsx";
-import User from "@/assets/icons/User";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth0 } from "@auth0/auth0-react";
 import Icon from "@/assets/icons/Icon";
