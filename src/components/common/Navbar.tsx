@@ -21,7 +21,7 @@ function NavbarItem({ label, onClick, isActive = false, children }: INavbarItemP
         "bg-neutral-400/40": isActive,
       })}
     >
-      <span className="relative z-10">{label || children}</span>
+      <span className="relative z-10 text-primary-txt">{label || children}</span>
 
       {!isActive && (
         <span className="absolute top-0 left-0 w-px h-px bg-neutral-400/40 rounded-full z-0 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-600 ease-out group-hover:w-[300%] group-hover:h-[300%]"></span>
@@ -78,9 +78,11 @@ export default function Navbar() {
 
             {isUserClicked && (
               <PopoverContent className="mt-2 z-2000 w-auto space-y-2">
-                {user && <p className="font-bold">{`${user.given_name ?? ""} ${user.family_name ?? ""}`}</p>}
+                {user && (
+                  <p className="font-bold text-primary-txt">{`${user.given_name ?? ""} ${user.family_name ?? ""}`}</p>
+                )}
                 <button
-                  className="cursor-pointer w-full"
+                  className="cursor-pointer w-full text-primary-txt"
                   onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
                 >
                   Salir

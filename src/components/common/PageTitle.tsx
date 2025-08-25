@@ -15,7 +15,7 @@ export default function PageTitle({ text, className, children }: IPageTitleProps
       )}
     >
       <div className="bg-white h-auto w-[20%] min-w-fit m-5 z-5 rounded-lg flex items-center justify-start px-5">
-        <h1 className="font-bold text-3xl z-10">{text}</h1>
+        <h1 className="font-bold text-3xl z-10 text-primary-txt">{text}</h1>
       </div>
       <div className="w-auto z-5">{children}</div>
       <img

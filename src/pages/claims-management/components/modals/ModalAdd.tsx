@@ -20,7 +20,7 @@ export default function ModalAdd({ onClose }: IModalProps) {
   } = useForm<TActionFormData>({ resolver: zodResolver(actionInputValidationScheme) });
 
   const disabled = Object.entries(errors).length > 0;
-  console.log(errors)
+
   const onSubmit = (data: TActionFormData) => {
     console.log("hola")
     console.log(data);

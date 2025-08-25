@@ -9,7 +9,7 @@ interface IFormLabelProps {
 
 export default function FormLabel({ name, label, optional=false, className = "" }: IFormLabelProps) {
   return (
-    <label htmlFor={name as string} className={cn("bg-white text-sm", className)}>
+    <label htmlFor={name as string} className={cn("bg-white text-sm text-primary-txt", className)}>
       {label} {optional ? <span className="text-gray-400">(Opcional)</span> : <span className="text-gray-400">*</span>}
     </label>
   );

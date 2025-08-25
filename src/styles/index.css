@@ -107,7 +107,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-
+  --color-primary-txt: rgb(72, 72, 72);
   --color-danger-btn: rgb(251, 208, 218);
   --color-danger-txt: rgb(95, 7, 28);
   --color-danger-btn-dark: rgba(161, 10, 10, 0.5);

@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { actionsColumns } from "@/pages/claims-management/components/data-table/ActuationColumns";
 import { DetailItem } from "@/components/common/DetailItem";
 import { useState } from "react";
-import Modal from "@/components/common/Modal";
 import ModalAdd from "@/pages/claims-management/components/modals/ModalAdd";
 
 export const Claims = () => {
@@ -78,11 +77,15 @@ export const Claims = () => {
       {claimId && (
         <div>
           <PageSubtitle text={`Actuaciones demanda N°. ${claimId}`}>
+            <Button
+              variant="outline"
+              className="cursor-pointer bg-primary text-white"
+              onClick={() => setShowModalAddAction(true)}
+            >
+              Agregar
+            </Button>
             <Button variant="outline" className="cursor-pointer" onClick={() => setShowActions(!showActions)}>
               {showActions ? "Ocultar" : "Mostrar"}
-            </Button>
-            <Button variant="outline" className="cursor-pointer" onClick={() => setShowModalAddAction(true)}>
-              Agregar
             </Button>
           </PageSubtitle>
           {showActions && (

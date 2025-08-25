@@ -46,12 +46,7 @@ export default function Modal({
 }: IModalProps) {
   return (
     <div className="fixed top-0 left-0 flex flex-col items-center justify-center bg-black/10 w-screen h-screen">
-      <section
-        className={cn(
-          "grid grid-rows-[65px_1fr_65px] bg-white rounded-xl shadow-sm animate__animated animate__fadeIn",
-          className
-        )}
-      >
+      <section className={cn("grid grid-rows-[65px_1fr_65px] bg-white rounded-xl shadow-sm ", className)}>
         <header className="flex items-center justify-between py-3 px-4">
           <div className="flex flex-col gap-1 my-1">
             <h2 className="text-md font-semibold"> {title} </h2>
