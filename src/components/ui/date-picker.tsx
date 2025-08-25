@@ -8,19 +8,30 @@ import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 interface IDatePickerProps {
-  label?:string;
-  placeholder?:string;
+  showLabel?: boolean;
+  label?: string;
+  placeholder?: string;
+  date: Date | undefined;
+  setDate: (date: Date | undefined) => void;
 }
 
-export function DatePicker({ label = "", placeholder="Selecciona una fecha" }: IDatePickerProps) {
+export function DatePicker({
+  showLabel = false,
+  label = "",
+  placeholder = "Selecciona una fecha",
+  date,
+  setDate,
+}: IDatePickerProps) {
   const [open, setOpen] = React.useState(false);
-  const [date, setDate] = React.useState<Date | undefined>(undefined);
+  // const [date, setDate] = React.useState<Date | undefined>(undefined);
 
   return (
     <div className="flex gap-3">
-      <Label htmlFor="date" className="px-1">
-        {label}
-      </Label>
+      {showLabel && (
+        <Label htmlFor="date" className="px-1">
+          {label}
+        </Label>
+      )}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" id="date" className="w-48 justify-between font-normal">
@@ -28,7 +39,7 @@ export function DatePicker({ label = "", placeholder="Selecciona una fecha" }: I
             <ChevronDownIcon />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto overflow-hidden p-0 " align="start">
           <Calendar
             mode="single"
             selected={date}

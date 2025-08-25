@@ -1,7 +1,7 @@
 import { Controller, type FieldValues, type Control, type Path } from "react-hook-form";
 import type { FieldErrors, PathValue } from "react-hook-form";
 
-interface TextBoxProps<T extends FieldValues> {
+interface ITextBoxProps<T extends FieldValues> {
   name: Path<T>;
   control: Control<T>;
   label?: string;
@@ -29,7 +29,7 @@ export default function TextBox<T extends FieldValues>({
   type = "text",
   readOnly = false,
   errors = {},
-}: TextBoxProps<T>) {
+}: ITextBoxProps<T>) {
   const error = errors[name as string];
 
   return (

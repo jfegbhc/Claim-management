@@ -9,7 +9,7 @@ export const DetailItem = ({ label, className, value }: IDetailItem) => {
   return (
     <div
       className={cn(
-        "flex flex-col gap-1 p-3 rounded-lg bg-[#FDFDFD] dark:bg-background-secondary-dark border border-border-primary dark:border-border-primary-dark",
+        "flex flex-col gap-1 p-3 rounded-lg bg-[#FDFDFD] border",
         className
       )}
     >

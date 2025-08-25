@@ -1,3 +1,9 @@
+export interface SVG {
+  size?: number | undefined;
+  color?: string;
+  className?: string;
+}
+
 //Fetch
 export type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 export type HttpParams = Record<string, string | number | boolean>;

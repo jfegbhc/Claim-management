@@ -4,6 +4,7 @@ import clsx from "clsx";
 import User from "@/assets/icons/User";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth0 } from "@auth0/auth0-react";
+import Icon from "@/assets/icons/Icon";
 
 interface INavbarItemProps {
   label?: string;
@@ -71,13 +72,13 @@ export default function Navbar() {
           <Popover>
             <PopoverTrigger className="border-none">
               <NavbarItem isActive={isHovered && isUserClicked} onClick={() => setIsUserClicked(true)}>
-                <User />
+                <Icon name="user" />
               </NavbarItem>
             </PopoverTrigger>
 
             {isUserClicked && (
               <PopoverContent className="mt-2 z-2000 w-auto space-y-2">
-                {user &&  <p className="font-bold">{`${(user.given_name ?? '')} ${(user.family_name ?? '')}`}</p>}
+                {user && <p className="font-bold">{`${user.given_name ?? ""} ${user.family_name ?? ""}`}</p>}
                 <button
                   className="cursor-pointer w-full"
                   onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}

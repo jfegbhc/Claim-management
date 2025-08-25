@@ -24,8 +24,7 @@ export const actionsColumns: ColumnDef<IAction>[] = [
   {
     id: "actions",
     cell: ({ row }) => {
-      const claim = row.original;
-      const setClaim = useUiStore((state) => state.setClaim);
+      const action = row.original;
 
       return (
         <DropdownMenu>
@@ -36,13 +35,13 @@ export const actionsColumns: ColumnDef<IAction>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => navigator.clipboard.writeText(String(claim.demandId))}>
+            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => navigator.clipboard.writeText(String(action.demandActionId))}>
               Copiar id
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Detalle</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setClaim(claim.demandId)}>Ver acciones</DropdownMenuItem>
+            <DropdownMenuItem>Editar</DropdownMenuItem>
+            <DropdownMenuItem>Eliminar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );

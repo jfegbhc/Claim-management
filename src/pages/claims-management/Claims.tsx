@@ -9,10 +9,13 @@ import { Button } from "@/components/ui/button";
 import { actionsColumns } from "@/pages/claims-management/components/data-table/ActuationColumns";
 import { DetailItem } from "@/components/common/DetailItem";
 import { useState } from "react";
+import Modal from "@/components/common/Modal";
+import ModalAdd from "@/pages/claims-management/components/modals/ModalAdd";
 
 export const Claims = () => {
   const [showActions, setShowActions] = useState<Boolean>(false);
   const [showClaim, setShowClaim] = useState<Boolean>(false);
+  const [showModalAddAction, setShowModalAddAction] = useState<Boolean>(false);
 
   const data = getData();
   const Claim = getActions()[0];
@@ -78,6 +81,9 @@ export const Claims = () => {
             <Button variant="outline" className="cursor-pointer" onClick={() => setShowActions(!showActions)}>
               {showActions ? "Ocultar" : "Mostrar"}
             </Button>
+            <Button variant="outline" className="cursor-pointer" onClick={() => setShowModalAddAction(true)}>
+              Agregar
+            </Button>
           </PageSubtitle>
           {showActions && (
             <div className="animate__animated animate__fadeIn">
@@ -94,6 +100,7 @@ export const Claims = () => {
           )}
         </div>
       )}
+      {showModalAddAction && <ModalAdd onClose={() => setShowModalAddAction(false)} />}
     </PageLayout>
   );
 };

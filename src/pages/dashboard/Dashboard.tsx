@@ -3,7 +3,7 @@ import { PageLayout } from "../../layouts";
 import { CasesByMonth } from "@/pages/dashboard/components/charts/CasesByMonth";
 import { CasesByStatus } from "@/pages/dashboard/components/charts/CasesByStatus";
 import { CasesByPriority } from "@/pages/dashboard/components/charts/CasesByPriority";
-import { DatePicker } from "@/components/ui/datapicker";
+import { DatePicker } from "@/components/ui/date-picker";
 
 export const Dashboard = () => {
   return (

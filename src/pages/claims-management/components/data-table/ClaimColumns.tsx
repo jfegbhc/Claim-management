@@ -36,7 +36,7 @@ export const columns: ColumnDef<IClaim>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
             <DropdownMenuItem onClick={() => navigator.clipboard.writeText(String(claim.demandId))}>
               Copiar id
             </DropdownMenuItem>
