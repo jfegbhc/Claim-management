@@ -19,7 +19,7 @@ interface IModalProps {
   showCloseIcon?: boolean;
 }
 
-const primaryButtonStyles = cva("py-2 px-4 font-semibold rounded-lg cursor-pointer border border-primary text-sm", {
+const primaryButtonStyles = cva("py-2 px-4 font-semibold rounded-lg cursor-pointer text-sm", {
   variants: {
     disabled: {
       true: "bg-disabled-btn dark:bg-disabled-btn-dark text-disabled-txt dark:text-disabled-txt-dark cursor-not-allowed border-none",
@@ -52,7 +52,7 @@ export default function Modal({
           className
         )}
       >
-        <header className="flex items-center justify-between py-3 px-4 border-border-primary dark:border-background-secondary-dark">
+        <header className="flex items-center justify-between py-3 px-4">
           <div className="flex flex-col gap-1 my-1">
             <h2 className="text-md font-semibold"> {title} </h2>
             <p className="text-sm tracking-tight text-txt-secondary"> {subtitle} </p>
@@ -66,7 +66,7 @@ export default function Modal({
           <footer className="flex items-center justify-between py-5 px-4">
             {showSecondaryButton && (
               <button
-                className="py-2 px-4 bg-secondary text-primary rounded-lg cursor-pointer border border-primary text-sm"
+                className="py-2 px-4 bg-danger-btn text-danger-txt rounded-lg cursor-pointer text-sm"
                 onClick={onSecondaryButtonClick || onClose}
                 disabled={secondaryButtonDisabled}
               >

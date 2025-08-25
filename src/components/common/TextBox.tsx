@@ -1,3 +1,5 @@
+import FormErrors from "@/components/common/FormErrors";
+import FormLabel from "@/components/common/FormLabel";
 import { Controller, type FieldValues, type Control, type Path } from "react-hook-form";
 import type { FieldErrors, PathValue } from "react-hook-form";
 
@@ -30,19 +32,9 @@ export default function TextBox<T extends FieldValues>({
   readOnly = false,
   errors = {},
 }: ITextBoxProps<T>) {
-  const error = errors[name as string];
-
   return (
     <div className={`flex flex-col relative h-auto w-full`}>
-      {label && (
-        <label
-          htmlFor={name as string}
-          className="absolute left-2 top-0 bg-white text-sm px-1 transform -translate-y-1/2"
-        >
-          {label} {optional && <span className="text-gray-400">(Opcional)</span>}
-        </label>
-      )}
-
+      {label && <FormLabel label={label} optional={optional} name={name} />}
       <Controller
         name={name}
         control={control}
@@ -55,12 +47,10 @@ export default function TextBox<T extends FieldValues>({
             placeholder={placeholder}
             disabled={disabled}
             readOnly={readOnly}
-            className={`border h-11 rounded-lg px-3 ${error ? "input-error" : ""}`}
           />
         )}
       />
-
-      {error?.message && <p className="text-[var(--txt-danger-color)]">{String(error.message)}</p>}
+      <FormErrors errors={errors} name={name}/>
     </div>
   );
 }

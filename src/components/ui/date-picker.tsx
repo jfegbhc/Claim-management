@@ -34,7 +34,7 @@ export function DatePicker({
       )}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" id="date" className="w-48 justify-between font-normal">
+          <Button variant="outline" id="date" className="w-full justify-between font-normal">
             {date ? date.toLocaleDateString() : `${placeholder}`}
             <ChevronDownIcon />
           </Button>
