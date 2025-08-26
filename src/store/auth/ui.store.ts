@@ -1,16 +1,16 @@
 import { create } from "zustand";
 
 interface IState {
-  claimId: number | null
+  selectedItem: Record<string, any> | null;
 }
 
 type IAction = {
-  setClaim: (claimId: IState['claimId']) => void
-  cleanClaim: ()=>void
-}
+  setSelectedItem: (item: IState["selectedItem"]) => void;
+  cleanSelectedItem: () => void;
+};
 
 export const useUiStore = create<IState & IAction>((set) => ({
-  claimId: null,
-  setClaim: (claimId) => set(()=>({claimId:claimId})),
-  cleanClaim:()=>set(()=>({claimId:null}))
-}))
+  selectedItem: null,
+  setSelectedItem: (selectedItem) => set(() => ({ selectedItem: selectedItem })),
+  cleanSelectedItem: () => set(() => ({ selectedItem: null })),
+}));

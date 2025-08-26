@@ -1,0 +1,13 @@
+import z from "zod";
+
+export const eventInputValidationScheme = z.object({
+  title: z.string().min(1,{error:"El título es requerido"}),
+  description: z.string().min(1,{error:"La descripción es requerida"}),
+  recipients: z.array(z.object({
+    name:z.string().min(1,{error:"El nombre es requerido"}),
+    email:z.email({error:"El correo es requerido"})
+  })),
+  urgency:z.enum(["Alta","Media","Baja"]),
+  start:z.date({error:"La fecha de inicio es requerida"}),
+  end:z.date({error:"La fecha de finalización es requerida"}),
+})

@@ -1,5 +1,6 @@
 import FormErrors from "@/components/common/FormErrors";
 import FormLabel from "@/components/common/FormLabel";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Controller, type FieldValues, type Control, type Path } from "react-hook-form";
 import type { FieldErrors, PathValue } from "react-hook-form";
@@ -33,14 +34,14 @@ export default function TextBox<T extends FieldValues>({
   errors = {},
 }: ITextBoxProps<T>) {
   return (
-    <div className={cn(`flex flex-col relative h-auto w-full`,className)}>
+    <div className={cn(`flex flex-col relative h-auto w-full`, className)}>
       {label && <FormLabel label={label} optional={optional} name={name} />}
       <Controller
         name={name}
         control={control}
         defaultValue={defaultValue}
         render={({ field }) => (
-          <input
+          <Input
             {...field}
             id={name as string}
             type={type}
@@ -50,7 +51,7 @@ export default function TextBox<T extends FieldValues>({
           />
         )}
       />
-      <FormErrors errors={errors} name={name}/>
+      <FormErrors errors={errors} name={name} />
     </div>
   );
 }

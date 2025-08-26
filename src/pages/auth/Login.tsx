@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { FormLayout } from "./layout/FormLayout";
 
 import "./auth.css";
-import { Button } from "../../components/common/Button";
+import { ButtonBox } from "../../components/common/ButtonBox";
 import TextBox from "../../components/common/TextBox";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginInputValidationSchema } from "@/pages/auth/validations/login";
@@ -35,7 +35,7 @@ export const Login = () => {
               placeholder="Ingrese su contraseña"
               type="password"
             /> */}
-            <Button text="ingresar" btnType="submit" />
+            <ButtonBox title="ingresar" />
           </form>
 
           <div className="flex flex-col items-end primary-text">

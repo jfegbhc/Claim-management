@@ -20,7 +20,7 @@ export const Claims = () => {
   const Claim = getActions()[0];
   const actions = Claim.demandActions;
 
-  const { claimId, cleanClaim } = useUiStore();
+  const { selectedItem, cleanSelectedItem } = useUiStore();
 
   return (
     <PageLayout>
@@ -32,15 +32,15 @@ export const Claims = () => {
         searchInputPlaceholder="Filtrar abogados"
         searchInputColumnName="lawyerFullName"
       />
-      {claimId && (
+      {selectedItem?.claimId && (
         <div>
           <div className="w-full flex justify-end">
-            <Button variant="outline" className="cursor-pointer" onClick={() => cleanClaim()}>
+            <Button variant="outline" className="cursor-pointer" onClick={() => cleanSelectedItem()}>
               Limpiar
             </Button>
           </div>
 
-          <PageSubtitle text={`Detalles demanda N°. ${claimId}`}>
+          <PageSubtitle text={`Detalles demanda N°. ${selectedItem.claimId}`}>
             <Button variant="outline" className="cursor-pointer" onClick={() => setShowClaim(!showClaim)}>
               {showClaim ? "Ocultar" : "Mostrar"}
             </Button>
@@ -74,9 +74,9 @@ export const Claims = () => {
           )}
         </div>
       )}
-      {claimId && (
+      {selectedItem?.claimId && (
         <div>
-          <PageSubtitle text={`Actuaciones demanda N°. ${claimId}`}>
+          <PageSubtitle text={`Actuaciones demanda N°. ${selectedItem.claimId}`}>
             <Button
               variant="outline"
               className="cursor-pointer bg-primary text-white"

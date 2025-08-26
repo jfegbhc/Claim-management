@@ -3,7 +3,7 @@ import { FormLayout } from "./layout/FormLayout";
 import "./auth.css";
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
-import { Button } from "../../components/common/Button";
+import { ButtonBox } from "../../components/common/ButtonBox";
 import TextBox from "../../components/common/TextBox";
 import type { TFormData } from "./interfaces/types";
 import { registerFormValidationScheme } from "./validations/register";
@@ -48,7 +48,7 @@ export const Register = () => {
               type="email"
               placeholder="Deja un mensaje para ponernos en contacto"
             />
-            <Button text="Enviar" btnType="submit" />
+            <ButtonBox title="Enviar" variant="default" />
           </form>
           <div className="flex flex-col items-end primary-text">
             ¿Ya eres parte?
