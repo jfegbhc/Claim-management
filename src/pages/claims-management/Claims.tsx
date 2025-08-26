@@ -32,7 +32,7 @@ export const Claims = () => {
         searchInputPlaceholder="Filtrar abogados"
         searchInputColumnName="lawyerFullName"
       />
-      {selectedItem?.claimId && (
+      {selectedItem && (
         <div>
           <div className="w-full flex justify-end">
             <Button variant="outline" className="cursor-pointer" onClick={() => cleanSelectedItem()}>
@@ -74,7 +74,7 @@ export const Claims = () => {
           )}
         </div>
       )}
-      {selectedItem?.claimId && (
+      {selectedItem && (
         <div>
           <PageSubtitle text={`Actuaciones demanda N°. ${selectedItem.claimId}`}>
             <Button

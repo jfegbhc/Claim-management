@@ -9,6 +9,8 @@ import { getMessages } from "@/pages/agenda/helpers/getMessages";
 import { useState } from "react";
 import ModalDetail from "@/pages/agenda/Components/ModalDetail";
 import { useUiStore } from "@/store/auth/ui.store";
+import { ButtonBox } from "@/components/common/ButtonBox";
+import ModalAdd from "@/pages/agenda/Components/ModalAdd";
 
 const events = [
   {
@@ -29,11 +31,12 @@ export const Agenda = () => {
   const [view, setView] = useState<View>(window.localStorage.getItem("lastCalendarView") ?? Views.MONTH);
   const [date, setDate] = useState<Date>(new Date());
   const [openModalDetail, setOpenModalDetail] = useState<boolean>(false);
+  const [openModalAdd, setOpenModalAdd] = useState<boolean>(false);
 
-  const { setSelectedItem,cleanSelectedItem } = useUiStore();
+  const { setSelectedItem, cleanSelectedItem } = useUiStore();
 
   const eventStyleGetter = (event: Event, start: Date, end: Date, isSelected: Boolean) => {
-    console.log(event, start, end, isSelected);
+    // console.log(event, start, end, isSelected);
     const style = {
       backgroundColor: "rgb(134, 38, 51)",
       borderRadius: "0px",
@@ -53,7 +56,7 @@ export const Agenda = () => {
   const onSelect = (event: Event) => {
     setSelectedItem(event);
     setOpenModalDetail(true);
-    console.log({ doubleClick: event });
+    // console.log({ doubleClick: event });
   };
 
   const onViewChanged = (view: View) => {
@@ -64,6 +67,11 @@ export const Agenda = () => {
   return (
     <PageLayout>
       <PageTitle text="Agenda" />
+      <ButtonBox
+        title="+"
+        className="flex items-center justify-center rounded-full w-10 h-10 text-xl font-bold leading-none fixed right-10 bottom-30 z-10 cursor-pointer"
+        onClick={() => setOpenModalAdd(true)}
+      />
       <Calendar
         culture="es"
         localizer={localizer}
@@ -93,6 +101,7 @@ export const Agenda = () => {
           }}
         />
       )}
+      {openModalAdd && <ModalAdd onClose={() => setOpenModalAdd(false)} />}
     </PageLayout>
   );
 };

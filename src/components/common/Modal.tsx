@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import Icon from "@/assets/icons/Icon";
+import { ButtonBox } from "@/components/common/ButtonBox";
 
 interface IModalProps {
   title?: string;
@@ -60,23 +61,23 @@ export default function Modal({
         {showSecondaryButton && showPrimaryButton && (
           <footer className="flex items-center justify-between py-5 px-4">
             {showSecondaryButton && (
-              <button
+              <ButtonBox
                 className="py-2 px-4 bg-danger-btn text-danger-txt rounded-lg cursor-pointer text-sm"
                 onClick={onSecondaryButtonClick || onClose}
                 disabled={secondaryButtonDisabled}
-              >
-                {secondaryButtonText}
-              </button>
+                variant="outline"
+                title={secondaryButtonText}
+              />
             )}
 
             {showPrimaryButton && (
-              <button
+              <ButtonBox
                 className={primaryButtonStyles({ disabled: primaryButtonDisabled })}
                 onClick={onPrimaryButtonClick}
                 disabled={primaryButtonDisabled}
-              >
-                {primaryButtonText}
-              </button>
+                variant="default"
+                title={primaryButtonText}
+              />
             )}
           </footer>
         )}

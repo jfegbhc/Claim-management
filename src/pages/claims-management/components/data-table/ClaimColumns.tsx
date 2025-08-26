@@ -20,12 +20,11 @@ import type { IClaim } from "@/pages/claims-management/interfaces/claim";
 // You can use a Zod schema here if you want.
 
 export const columns: ColumnDef<IClaim>[] = [
-  
   {
     id: "actions",
     cell: ({ row }) => {
       const claim = row.original;
-      const setClaim = useUiStore((state) => state.setClaim);
+      const { setSelectedItem } = useUiStore();
 
       return (
         <DropdownMenu>
@@ -41,7 +40,7 @@ export const columns: ColumnDef<IClaim>[] = [
               Copiar id
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => setClaim(claim.demandId)}>Ver detalle</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setSelectedItem(claim)}>Ver detalle</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );

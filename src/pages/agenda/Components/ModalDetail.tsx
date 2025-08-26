@@ -1,7 +1,6 @@
 import ComboBox from "@/components/common/ComboBox";
 import DateTimePickerBox from "@/components/common/DateTimePickerBox";
 import FormLabel from "@/components/common/FormLabel";
-import { FormContainerGrid } from "@/components/common/FormModals";
 import Modal from "@/components/common/Modal";
 import { TabsBox, TabsContentBox, TabsListBox, TabsTriggerBox } from "@/components/common/TabsBox";
 import TextareaBox from "@/components/common/TextareaBox";
@@ -12,7 +11,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ButtonBox } from "@/components/common/ButtonBox";
-import { Card } from "@/components/ui/card";
 import type { IEmail } from "@/pages/agenda/interfaces/Email";
 import { EmailItem } from "@/pages/agenda/Components/EmailItem";
 import { emailsData } from "@/pages/agenda/data/emails";
