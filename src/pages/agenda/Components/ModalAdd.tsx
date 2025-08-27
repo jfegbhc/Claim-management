@@ -43,15 +43,13 @@ export default function ModalAdd({ onClose }: IModalProps) {
     resolver: zodResolver(eventInputValidationScheme),
     defaultValues: defaultValues,
   });
-  console.log(errors);
+
   const startDate = watch("startDate");
   const endDate = watch("endDate");
 
   let buttonDisabled = Object.entries(errors).length > 0 || !dateIsRight;
 
   useEffect(() => {
-    console.log("se ejecuta");
-    console.log(startDate, endDate);
     if (new Date(startDate).getTime() > new Date(endDate).getTime()) {
       addNotification("Error", "La fecha final no puede ser menor que la inicial", "error");
       setDateIsRight(false);
@@ -97,7 +95,7 @@ export default function ModalAdd({ onClose }: IModalProps) {
       title="Nuevo evento"
       onClose={onClose}
       showCloseIcon
-      className="w-[35vw]"
+      className="md:w-[50vw] lg:w-[35vw]"
       onPrimaryButtonClick={handleSubmit(onSubmit)}
       primaryButtonDisabled={buttonDisabled}
     >
@@ -125,7 +123,7 @@ export default function ModalAdd({ onClose }: IModalProps) {
         </TabsContentBox>
         <TabsContentBox value="recipients">
           <div className="space-y-3 w-full">
-            <div className="flex items-end gap-3 w-full">
+            <div className="flex items-end gap-3">
               <div className="w-full space-y-3">
                 <FormLabel name="" label="Correos" />
                 <ComboBox

@@ -36,6 +36,11 @@ export function DateTimePicker({
   const [open, setOpen] = React.useState(false);
   const now = new Date();
   const timeNow = now.toTimeString().slice(0, 8);
+
+  React.useEffect(() => {
+    onAddHours(timeNow, date, setDate);
+  }, []);
+
   return (
     <div className="flex gap-4">
       <div className="flex flex-col gap-3 w-full">

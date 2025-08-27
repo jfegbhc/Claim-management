@@ -22,7 +22,6 @@ export default function ModalAdd({ onClose }: IModalProps) {
   const disabled = Object.entries(errors).length > 0;
 
   const onSubmit = (data: TActionFormData) => {
-    console.log("hola")
     console.log(data);
   };
 
