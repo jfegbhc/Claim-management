@@ -1,37 +1,24 @@
 import { Calendar, Views, type View, type Event } from "react-big-calendar";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { addHours } from "date-fns";
 
 import PageTitle from "@/components/common/PageTitle";
 import { PageLayout } from "../../layouts";
 import { localizer } from "@/pages/agenda/helpers/calendarLocalizer";
 import { getMessages } from "@/pages/agenda/helpers/getMessages";
 import { useState } from "react";
-import ModalDetail from "@/pages/agenda/Components/ModalDetail";
+
 import { useUiStore } from "@/store/auth/ui.store";
 import { ButtonBox } from "@/components/common/ButtonBox";
 import ModalAdd from "@/pages/agenda/Components/ModalAdd";
-
-const events = [
-  {
-    title: "evento 1",
-    description: "Hay que comprar el pastel",
-    start: new Date(),
-    end: addHours(new Date(), 2),
-    recipients: [
-      { name: "pedro", email: "pedro@example.com" },
-      { name: "juan", email: "juan@example.com" },
-    ],
-    urgency: "high",
-  },
-];
+import { events } from "@/pages/agenda/data/events";
+import ModalEdit from "@/pages/agenda/Components/ModalEdit";
 
 export const Agenda = () => {
   // @ts-ignore
   const [view, setView] = useState<View>(window.localStorage.getItem("lastCalendarView") ?? Views.MONTH);
   const [date, setDate] = useState<Date>(new Date());
-  const [openModalDetail, setOpenModalDetail] = useState<boolean>(false);
   const [openModalAdd, setOpenModalAdd] = useState<boolean>(false);
+  const [openModalEdit, setOpenModalEdit] = useState<boolean>(false);
 
   const { setSelectedItem, cleanSelectedItem } = useUiStore();
 
@@ -47,15 +34,9 @@ export const Agenda = () => {
     return { style };
   };
 
-  const onDoubleClick = (event: Event) => {
-    // setEvent(event);
-    // setOpenModalDetail(true);
-    // console.log({ doubleClick: event });
-  };
-
   const onSelect = (event: Event) => {
     setSelectedItem(event);
-    setOpenModalDetail(true);
+    setOpenModalEdit(true);
     // console.log({ doubleClick: event });
   };
 
@@ -76,8 +57,8 @@ export const Agenda = () => {
         culture="es"
         localizer={localizer}
         events={events}
-        startAccessor="start"
-        endAccessor="end"
+        startAccessor="startDate"
+        endAccessor="endDate"
         style={{ height: "70vh" }}
         className="m-5"
         messages={getMessages()}
@@ -90,13 +71,12 @@ export const Agenda = () => {
           setDate(new Date(date));
         }}
         eventPropGetter={eventStyleGetter}
-        onDoubleClickEvent={onDoubleClick}
         onSelectEvent={onSelect}
       />
-      {openModalDetail && (
-        <ModalDetail
+      {openModalEdit && (
+        <ModalEdit
           onClose={() => {
-            setOpenModalDetail(false);
+            setOpenModalEdit(false);
             cleanSelectedItem();
           }}
         />

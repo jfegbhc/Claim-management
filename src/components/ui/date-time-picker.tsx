@@ -13,6 +13,8 @@ interface IDateTimePickerProps {
   placeholder?: string;
   date: Date | undefined;
   setDate: (date: Date | undefined) => void;
+  disabled: boolean;
+  defaultValue?: Date;
 }
 
 const onAddHours = (timeValue: string, date: Date | undefined, setDate: (date: Date | undefined) => void) => {
@@ -32,10 +34,11 @@ export function DateTimePicker({
   placeholder = "Selecciona una fecha",
   date,
   setDate,
+  disabled = false,
+  defaultValue = new Date(),
 }: IDateTimePickerProps) {
   const [open, setOpen] = React.useState(false);
-  const now = new Date();
-  const timeNow = now.toTimeString().slice(0, 8);
+  const timeNow = defaultValue.toTimeString().slice(0, 8);
 
   React.useEffect(() => {
     onAddHours(timeNow, date, setDate);
@@ -50,9 +53,9 @@ export function DateTimePicker({
           </Label>
         )}
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger asChild>
+          <PopoverTrigger asChild disabled={disabled}>
             <Button variant="outline" id="date-picker" className="w-full justify-between font-normal">
-              {date ? date.toLocaleDateString() : placeholder}
+              {defaultValue ? defaultValue.toLocaleDateString() : date ? date.toLocaleDateString() : placeholder}
               <ChevronDownIcon />
             </Button>
           </PopoverTrigger>
@@ -65,6 +68,7 @@ export function DateTimePicker({
                 setDate(date);
                 setOpen(false);
               }}
+              disabled={disabled}
             />
           </PopoverContent>
         </Popover>
@@ -83,6 +87,7 @@ export function DateTimePicker({
           defaultValue={timeNow}
           className="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           onChange={(e) => onAddHours(e.target.value, date, setDate)}
+          disabled={disabled}
         />
       </div>
     </div>

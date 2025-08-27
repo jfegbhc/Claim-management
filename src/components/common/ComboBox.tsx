@@ -8,6 +8,7 @@ interface IComboBoxProps {
   placeholder: string;
   displayExpression: string;
   valueKey: string | number;
+  disabled?:boolean;
 }
 
 export default function ComboBox({
@@ -18,6 +19,7 @@ export default function ComboBox({
   placeholder,
   displayExpression = "",
   valueKey,
+  disabled=false,
 }: IComboBoxProps) {
   return (
     <UiComboBox
@@ -28,6 +30,7 @@ export default function ComboBox({
       placeholder={placeholder}
       displayExpression={displayExpression}
       valueKey={valueKey}
-    ></UiComboBox>
+      disabled={disabled}
+    />
   );
 }

@@ -28,6 +28,7 @@ export default function DateTimePickerBox<T extends FieldValues>({
   className = "",
   optional = false,
   errors = {},
+  disabled = false,
 }: IDatePickerProps<T>) {
   return (
     <div className={cn(`flex flex-col relative h-auto w-full`, className)}>
@@ -37,7 +38,15 @@ export default function DateTimePickerBox<T extends FieldValues>({
         name={name}
         control={control}
         defaultValue={defaultValue}
-        render={({ field: { onChange, value } }) => <DateTimePicker label={label} date={value} setDate={onChange} />}
+        render={({ field: { onChange, value } }) => (
+          <DateTimePicker
+            label={label}
+            date={value}
+            setDate={onChange}
+            disabled={disabled}
+            defaultValue={defaultValue}
+          />
+        )}
       />
 
       <FormErrors errors={errors} name={name} />

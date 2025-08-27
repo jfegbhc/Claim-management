@@ -14,6 +14,7 @@ interface IUiComboBoxProps {
   placeholder: string;
   displayExpression: string;
   valueKey: string | number;
+  disabled: boolean;
 }
 
 export function UiComboBox({
@@ -24,12 +25,13 @@ export function UiComboBox({
   placeholder,
   displayExpression,
   valueKey,
+  disabled=false,
 }: IUiComboBoxProps) {
   const [open, setOpen] = React.useState(false);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild disabled={disabled}>
         <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between">
           {value ? data.find((item) => item?.[valueKey] === value)?.[displayExpression] : placeholder}
           <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />

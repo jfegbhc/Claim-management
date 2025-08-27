@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useForm, type FieldValues } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import ComboBox from "@/components/common/ComboBox";
@@ -147,6 +147,7 @@ export default function ModalAdd({ onClose }: IModalProps) {
                     name={item.name}
                     email={item.email}
                     onDelete={(email) => onDeleteEmail(email)}
+                    showDeleteIcon
                   />
                 ))}
               </EmailContainer>
