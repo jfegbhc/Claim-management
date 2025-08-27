@@ -15,6 +15,17 @@ interface IDateTimePickerProps {
   setDate: (date: Date | undefined) => void;
 }
 
+const onAddHours = (timeValue: string, date: Date | undefined, setDate: (date: Date | undefined) => void) => {
+  if (!date) return;
+  const [hours, minutes, seconds] = timeValue.split(":").map(Number);
+  const newDate = new Date(date);
+  newDate.setHours(hours);
+  newDate.setMinutes(minutes);
+  newDate.setSeconds(seconds);
+  newDate.setMilliseconds(0);
+  setDate(newDate);
+};
+
 export function DateTimePicker({
   showLabel = false,
   label = "",
@@ -66,6 +77,7 @@ export function DateTimePicker({
           step="1"
           defaultValue={timeNow}
           className="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+          onChange={(e) => onAddHours(e.target.value, date, setDate)}
         />
       </div>
     </div>

@@ -1,3 +1,7 @@
+import { useEffect, useRef, useState } from "react";
+import { useForm, type FieldValues } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import ComboBox from "@/components/common/ComboBox";
 import DateTimePickerBox from "@/components/common/DateTimePickerBox";
 import FormLabel from "@/components/common/FormLabel";
@@ -6,19 +10,16 @@ import { TabsBox, TabsContentBox, TabsListBox, TabsTriggerBox } from "@/componen
 import TextareaBox from "@/components/common/TextareaBox";
 import TextBox from "@/components/common/TextBox";
 import { eventInputValidationScheme } from "@/pages/agenda/validations/event";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { ButtonBox } from "@/components/common/ButtonBox";
-import type { IEmail } from "@/pages/agenda/interfaces/Email";
 import { EmailItem } from "@/pages/agenda/Components/EmailItem";
 import { emailsData } from "@/pages/agenda/data/emails";
-import type { TFormEvent, TUrgency } from "@/pages/agenda/interfaces/types";
 import { defaultValues } from "@/pages/agenda/data/defaultValues";
 import SelectBox from "@/components/common/SelectBox";
 import { Urgencies } from "@/pages/agenda/data/urgencies";
-import { toast } from "sonner";
 import { useUiStore } from "@/store/auth/ui.store";
+import { EmailContainer } from "@/pages/agenda/Components/EmailContainer";
+import type { IEmail } from "@/pages/agenda/interfaces/Email";
+import type { TFormEvent } from "@/pages/agenda/interfaces/types";
 
 interface IModalProps {
   onClose: () => void;
@@ -28,26 +29,51 @@ export default function ModalAdd({ onClose }: IModalProps) {
   const [emailValue, setEmailValue] = useState<string | null | number>(null);
   const [SelectedEmails, setSelectedEmails] = useState<IEmail[]>([]);
   const [notSelectedEmails, setNotSelectedEmails] = useState<IEmail[]>([]);
-
+  const [shouldValidateRecipients, setShouldValidateRecipients] = useState(false);
+  const [dateIsRight, setDateIsRight] = useState<boolean>(false);
   const { addNotification, addErrorsNotification } = useUiStore();
+
   const {
     control,
     formState: { errors },
     handleSubmit,
     setValue,
-    getValues,
-  } = useForm<TFormEvent>({ resolver: zodResolver(eventInputValidationScheme), defaultValues: defaultValues });
+    watch,
+  } = useForm<TFormEvent>({
+    resolver: zodResolver(eventInputValidationScheme),
+    defaultValues: defaultValues,
+  });
+  console.log(errors);
+  const startDate = watch("startDate");
+  const endDate = watch("endDate");
+
+  let buttonDisabled = Object.entries(errors).length > 0 || !dateIsRight;
 
   useEffect(() => {
+    console.log("se ejecuta");
+    console.log(startDate, endDate);
+    if (new Date(startDate).getTime() > new Date(endDate).getTime()) {
+      addNotification("Error", "La fecha final no puede ser menor que la inicial", "error");
+      setDateIsRight(false);
+      return;
+    }
+    setDateIsRight(true);
+  }, [startDate, endDate]);
 
-    addErrorsNotification(errors);
+  useEffect(() => {
+    addErrorsNotification(errors, "¡ouch!, revisa el formulario");
   }, [errors]);
 
   useEffect(() => {
     const flatEmails = new Set(SelectedEmails.map((item) => item.email));
     const newNotSelectedEmails = emailsData.filter((item) => !flatEmails.has(item.email));
     setNotSelectedEmails([...newNotSelectedEmails]);
-    setValue("recipients", [...SelectedEmails]);
+    setValue("recipients", [...SelectedEmails], {
+      shouldValidate: shouldValidateRecipients,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    setShouldValidateRecipients(true);
   }, [SelectedEmails]);
 
   const onAddEmail = () => {
@@ -65,13 +91,15 @@ export default function ModalAdd({ onClose }: IModalProps) {
     addNotification("Prueba", "Descripción de la prueba");
     console.log(data);
   };
+
   return (
     <Modal
-      title="Detalle"
+      title="Nuevo evento"
       onClose={onClose}
       showCloseIcon
-      className="w-[30vw]"
+      className="w-[35vw]"
       onPrimaryButtonClick={handleSubmit(onSubmit)}
+      primaryButtonDisabled={buttonDisabled}
     >
       <TabsBox defaultValue="general">
         <TabsListBox className="w-full">
@@ -82,8 +110,8 @@ export default function ModalAdd({ onClose }: IModalProps) {
           <div className="space-y-3 w-full">
             <TextBox control={control} errors={errors} label="Título" name="title" defaultValue={""} />
             <div className="flex flex-col space-y-3 justify-evenly">
-              <DateTimePickerBox control={control} errors={errors} name="start" label="Inicio" />
-              <DateTimePickerBox control={control} errors={errors} name="end" label="Final" />
+              <DateTimePickerBox control={control} errors={errors} name="startDate" label="Inicio" />
+              <DateTimePickerBox control={control} errors={errors} name="endDate" label="Final" />
             </div>
             <TextareaBox control={control} errors={errors} label="Descripción" name="description" defaultValue={""} />
             <SelectBox
@@ -114,11 +142,16 @@ export default function ModalAdd({ onClose }: IModalProps) {
             </div>
             <div className="space-y-3">
               <FormLabel name="" label="Agregados" />
-              <div className="flex flex-wrap border p-5 gap-2 justify-between rounded-2xl">
-                {SelectedEmails.map((item) => (
-                  <EmailItem name={item.name} email={item.email} onDelete={(email) => onDeleteEmail(email)} />
+              <EmailContainer>
+                {SelectedEmails.map((item, index) => (
+                  <EmailItem
+                    key={index}
+                    name={item.name}
+                    email={item.email}
+                    onDelete={(email) => onDeleteEmail(email)}
+                  />
                 ))}
-              </div>
+              </EmailContainer>
             </div>
           </div>
         </TabsContentBox>

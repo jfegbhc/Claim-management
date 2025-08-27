@@ -1,10 +1,10 @@
-import { addHours } from "date-fns";
+const now = new Date();
 
 export const defaultValues = {
   title: "",
   description: "",
   recipients: [] as { name: string; email: string }[],
   urgency: "Baja" as "Baja" | "Media" | "Alta",
-  start: new Date(),
-  end: addHours(new Date(), 1),
+  startDate: now,
+  endDate: now,
 };
