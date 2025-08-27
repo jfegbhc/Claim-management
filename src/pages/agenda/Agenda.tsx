@@ -57,7 +57,7 @@ export const Agenda = () => {
         events={events}
         startAccessor="startDate"
         endAccessor="endDate"
-        style={{ height: "70vh" }}
+        style={{ height: "65vh" }}
         className="m-5"
         messages={getMessages()}
         views={[Views.MONTH, Views.WEEK, Views.DAY, Views.AGENDA]}

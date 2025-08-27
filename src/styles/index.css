@@ -12,9 +12,6 @@
 }
 
 @layer base {
-  body {
-    @apply bg-[var(--bg-primary)] m-0;
-  }
 
   * {
     @apply border-border outline-ring/50;
@@ -24,11 +21,11 @@
   }
 
   :root {
-    --bg-primary: #faf9f9;
+    
     --primary-color: rgb(157, 34, 53);
     --secondary-color: rgb(134, 38, 51);
     --radius: 0.625rem;
-    --background: oklch(1 0 0);
+    --background: oklch(97.614% 0.00011 271.152);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
