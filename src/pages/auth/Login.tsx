@@ -1,24 +1,12 @@
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 
 import { FormLayout } from "./layout/FormLayout";
-
 import "./auth.css";
 import { ButtonBox } from "../../components/common/ButtonBox";
-import TextBox from "../../components/common/TextBox";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { loginInputValidationSchema } from "@/pages/auth/validations/login";
-import type { TLoginFormData } from "@/pages/auth/interfaces/types";
-import { useForm } from "react-hook-form";
-import { useAuthStore } from "@/store/auth/auth.store";
-import { useAuth0 } from "@auth0/auth0-react";
-import { useEffect } from "react";
 
 export const Login = () => {
-  const { isLoading, isAuthenticated, user, loginWithRedirect } = useAuth0();
-  const {
-    control,
-    formState: { errors },
-  } = useForm<TLoginFormData>({ resolver: zodResolver(loginInputValidationSchema) });
+  const {loginWithRedirect } = useAuth0();
 
   return (
     <div className="flex">
@@ -26,22 +14,12 @@ export const Login = () => {
       <div className="flex-2 flex justify-center items-center pr-4 pl-4 animate__animated animate__fadeIn">
         <FormLayout subtitle="Gestor de Demandas" login>
           <form className="flex flex-col gap-4" onSubmit={() => loginWithRedirect()}>
-            {/* <TextBox control={control} errors={errors} name="user" label="Usuario" placeholder="Ingrese su usuario" />
-            <TextBox
-              control={control}
-              errors={errors}
-              name="password"
-              label="password"
-              placeholder="Ingrese su contraseña"
-              type="password"
-            /> */}
             <ButtonBox title="ingresar" />
           </form>
-
           <div className="flex flex-col items-end primary-text">
             ¿No eres parte aún?
             <Link className="primary-text" to="/auth/register">
-              Registrate
+              Regístrate
             </Link>
           </div>
         </FormLayout>

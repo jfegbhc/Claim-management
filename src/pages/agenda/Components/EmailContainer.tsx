@@ -6,5 +6,7 @@ interface IEmailContainerProps {
 }
 
 export const EmailContainer = ({ children, className }: IEmailContainerProps) => {
-  return <div className={cn("flex flex-wrap border p-5 gap-2 justify-evenly rounded-2xl w-auto", className)}>{children}</div>;
+  return (
+    <div className={cn("flex flex-wrap border p-5 gap-2 justify-evenly rounded-2xl w-auto", className)}>{children}</div>
+  );
 };

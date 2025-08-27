@@ -1,23 +1,15 @@
-import { FormLayout } from "./layout/FormLayout";
-
-import "./auth.css";
-import { Link } from "react-router";
 import { useForm } from "react-hook-form";
-import { ButtonBox } from "../../components/common/ButtonBox";
-import TextBox from "../../components/common/TextBox";
-import type { TFormData } from "./interfaces/types";
-import { registerFormValidationScheme } from "./validations/register";
+import { Link } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-export const Register = () => {
-  const initialState = {
-    name: "",
-    office: "",
-    email: "",
-    phone: "",
-    message: "",
-  };
+import { FormLayout } from "./layout/FormLayout";
+import "./auth.css";
+import { ButtonBox } from "../../components/common/ButtonBox";
+import TextBox from "../../components/common/TextBox";
+import { registerFormValidationScheme } from "./validations/register";
+import type { TFormData } from "./interfaces/types";
 
+export const Register = () => {
   const {
     control,
     formState: { errors },

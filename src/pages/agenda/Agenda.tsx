@@ -22,8 +22,7 @@ export const Agenda = () => {
 
   const { setSelectedItem, cleanSelectedItem } = useUiStore();
 
-  const eventStyleGetter = (event: Event, start: Date, end: Date, isSelected: Boolean) => {
-    // console.log(event, start, end, isSelected);
+  const eventStyleGetter = () => {
     const style = {
       backgroundColor: "rgb(134, 38, 51)",
       borderRadius: "0px",
@@ -37,7 +36,6 @@ export const Agenda = () => {
   const onSelect = (event: Event) => {
     setSelectedItem(event);
     setOpenModalEdit(true);
-    // console.log({ doubleClick: event });
   };
 
   const onViewChanged = (view: View) => {

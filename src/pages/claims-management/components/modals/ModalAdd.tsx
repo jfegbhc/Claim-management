@@ -14,7 +14,6 @@ interface IModalProps {
 export default function ModalAdd({ onClose }: IModalProps) {
   const {
     control,
-    register,
     formState: { errors },
     handleSubmit,
   } = useForm<TActionFormData>({ resolver: zodResolver(actionInputValidationScheme) });

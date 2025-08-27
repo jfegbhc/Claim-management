@@ -9,18 +9,17 @@ import Modal from "@/components/common/Modal";
 import { TabsBox, TabsContentBox, TabsListBox, TabsTriggerBox } from "@/components/common/TabsBox";
 import TextareaBox from "@/components/common/TextareaBox";
 import TextBox from "@/components/common/TextBox";
+import SwitchBox from "@/components/common/SwitchBox";
 import { eventInputValidationScheme } from "@/pages/agenda/validations/event";
 import { ButtonBox } from "@/components/common/ButtonBox";
 import { EmailItem } from "@/pages/agenda/Components/EmailItem";
 import { emailsData } from "@/pages/agenda/data/emails";
-import { defaultValues } from "@/pages/agenda/data/defaultValues";
 import SelectBox from "@/components/common/SelectBox";
 import { Urgencies } from "@/pages/agenda/data/urgencies";
 import { useUiStore } from "@/store/auth/ui.store";
 import { EmailContainer } from "@/pages/agenda/Components/EmailContainer";
 import type { IEmail } from "@/pages/agenda/interfaces/Email";
 import type { TFormEvent } from "@/pages/agenda/interfaces/types";
-import SwitchBox from "@/components/common/SwitchBox";
 
 interface IModalProps {
   onClose: () => void;
@@ -37,7 +36,6 @@ export default function ModalEdit({ onClose }: IModalProps) {
   const [dateIsRight, setDateIsRight] = useState<boolean>(false);
   const [editionEnable, setEditionEnable] = useState<boolean>(false);
 
-  console.log(selectedItem);
   const {
     control,
     formState: { errors },
