@@ -15,6 +15,7 @@ import {
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { IAction } from "@/pages/claims-management/interfaces/action";
+import { useUiStore } from "@/store/auth/ui.store";
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
 
@@ -23,7 +24,7 @@ export const actionsColumns: ColumnDef<IAction>[] = [
     id: "actions",
     cell: ({ row }) => {
       const action = row.original;
-
+      const { setSelectedItem } = useUiStore();
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -38,7 +39,7 @@ export const actionsColumns: ColumnDef<IAction>[] = [
               Copiar id
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Editar</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setSelectedItem(action)}>Editar</DropdownMenuItem>
             <DropdownMenuItem>Eliminar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -72,9 +73,21 @@ export const actionsColumns: ColumnDef<IAction>[] = [
   {
     accessorKey: "subTotalGastos",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Subtotal gastos" />,
+    cell: ({ row }) => <div className="text-right">{row.getValue("subTotalGastos")}</div>,
+    footer: ({ table }) => {
+      const total = table.getRowModel().rows.reduce((sum, row) => sum + (row.getValue("subTotalGastos") as number), 0);
+
+      return <div className="text-right font-bold">HNL {total.toFixed(2)}</div>;
+    },
   },
   {
     accessorKey: "subTotalPagos",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Subtotal pagos" />,
+    cell: ({ row }) => <div className="text-right">{row.getValue("subTotalPagos")}</div>,
+    footer: ({ table }) => {
+      const total = table.getRowModel().rows.reduce((sum, row) => sum + (row.getValue("subTotalPagos") as number), 0);
+
+      return <div className="text-right font-bold">HNL {total.toFixed(2)}</div>;
+    },
   },
 ];

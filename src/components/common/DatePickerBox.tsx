@@ -28,21 +28,22 @@ export default function DatePickerBox<T extends FieldValues>({
   className = "",
   optional = false,
   errors = {},
+  disabled,
 }: IDatePickerProps<T>) {
   return (
     <div className={cn(`flex flex-col relative h-auto w-full`, className)}>
-      {label && (
-        <FormLabel label={label} optional={optional} name={name}/>
-      )}
+      {label && <FormLabel label={label} optional={optional} name={name} />}
 
       <Controller
         name={name}
         control={control}
         defaultValue={defaultValue}
-        render={({ field: { onChange, value } }) => <DatePicker label={label} date={value} setDate={onChange} />}
+        render={({ field: { onChange, value } }) => (
+          <DatePicker label={label} date={value} setDate={onChange} disabled={disabled} />
+        )}
       />
 
-      <FormErrors errors={errors} name={name}/>
+      <FormErrors errors={errors} name={name} />
     </div>
   );
 }

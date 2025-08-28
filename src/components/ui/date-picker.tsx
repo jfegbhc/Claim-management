@@ -13,6 +13,7 @@ interface IDatePickerProps {
   placeholder?: string;
   date: Date | undefined;
   setDate: (date: Date | undefined) => void;
+  disabled?: boolean;
 }
 
 export function DatePicker({
@@ -21,6 +22,7 @@ export function DatePicker({
   placeholder = "Selecciona una fecha",
   date,
   setDate,
+  disabled,
 }: IDatePickerProps) {
   const [open, setOpen] = React.useState(false);
   // const [date, setDate] = React.useState<Date | undefined>(undefined);
@@ -34,7 +36,7 @@ export function DatePicker({
       )}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" id="date" className="w-full justify-between font-normal">
+          <Button variant="outline" id="date" className="w-full justify-between font-normal" disabled={disabled}>
             {date ? date.toLocaleDateString() : `${placeholder}`}
             <ChevronDownIcon />
           </Button>

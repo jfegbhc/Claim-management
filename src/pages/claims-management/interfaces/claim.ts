@@ -24,5 +24,23 @@ export interface IClaim {
   warrantyDescription: string;
   branchId: number;
   branchName: string;
-  demandActions?:IAction[];
+  demandActions?: IAction[];
+  productJson: productJson[];
+  endorsements?: endorsement[];
+}
+
+interface productJson {
+  productNumber: string;
+  currency: string;
+  balance: number;
+  description: string;
+  statusId: number;
+  productTypeId: number;
+}
+
+interface endorsement {
+  demandId: number;
+  codClient?: number;
+  endorsementName?: string;
+  identityNumber?: string;
 }

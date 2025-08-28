@@ -10,11 +10,13 @@ import { actionsColumns } from "@/pages/claims-management/components/data-table/
 import { DetailItem } from "@/components/common/DetailItem";
 import { useState } from "react";
 import ModalAdd from "@/pages/claims-management/components/modals/ModalAdd";
+import ModalEdit from "@/pages/claims-management/components/modals/ModalEdit"; 
 
 export const Claims = () => {
   const [showActions, setShowActions] = useState<Boolean>(false);
   const [showClaim, setShowClaim] = useState<Boolean>(false);
   const [showModalAddAction, setShowModalAddAction] = useState<Boolean>(false);
+  const [showModalEditAction, setShowModalEditAction] = useState<Boolean>(false);
 
   const data = getData();
   const Claim = getActions()[0];
@@ -40,43 +42,43 @@ export const Claims = () => {
             </Button>
           </div>
 
-          <PageSubtitle text={`Detalles demanda N°. ${selectedItem.claimId}`}>
+          <PageSubtitle text={`Detalles demanda N°. ${selectedItem?.demandId}`}>
             <Button variant="outline" className="cursor-pointer" onClick={() => setShowClaim(!showClaim)}>
               {showClaim ? "Ocultar" : "Mostrar"}
             </Button>
           </PageSubtitle>
           {showClaim && (
             <div className="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 animate__animated animate__fadeIn">
-              <DetailItem label="Id de demanda" value={Claim.demandId}></DetailItem>
-              <DetailItem label="Id tipo de demanda" value={Claim.demandTypeId}></DetailItem>
-              <DetailItem label="Tipo de demanda" value={Claim.demandTypeDescription}></DetailItem>
-              <DetailItem label="Documento de" value={Claim.demandFile}></DetailItem>
-              <DetailItem label="Monto" value={Claim.demandAmount}></DetailItem>
-              <DetailItem label="Moneda" value={Claim.currency}></DetailItem>
-              <DetailItem label="código core" value={Claim.codeCore}></DetailItem>
-              <DetailItem label="Nombre del" value={Claim.clientName}></DetailItem>
-              <DetailItem label="Id abogado" value={Claim.lawyerId}></DetailItem>
-              <DetailItem label="Abogado" value={Claim.lawyerFullName}></DetailItem>
-              <DetailItem label="Id estado" value={Claim.demandStatusId}></DetailItem>
-              <DetailItem label="Estado" value={Claim.demandStatusDescription}></DetailItem>
-              <DetailItem label="Id tribunal" value={Claim.courtId}></DetailItem>
-              <DetailItem label="Tribunal" value={Claim.courtName}></DetailItem>
-              <DetailItem label="Fecha de" value={Claim.demandPresentationDate}></DetailItem>
-              <DetailItem label="Recuperado" value={Claim.demandRecoveredValue}></DetailItem>
-              <DetailItem label="Activo" value={Claim.isActive ? "Sí" : "No"}></DetailItem>
-              <DetailItem label="Fecha de" value={Claim.dateCreated}></DetailItem>
-              <DetailItem label="Fecha de" value={Claim.dateUpdated}></DetailItem>
-              <DetailItem label="Id garantía" value={Claim.warrantyId}></DetailItem>
-              <DetailItem label="Garantía" value={Claim.warrantyDescription}></DetailItem>
-              <DetailItem label="Id sucursal" value={Claim.branchId}></DetailItem>
-              <DetailItem label="Sucursal" value={Claim.branchName}></DetailItem>
+              <DetailItem label="Id de demanda" value={selectedItem?.demandId}></DetailItem>
+              <DetailItem label="Id tipo de demanda" value={selectedItem?.demandTypeId}></DetailItem>
+              <DetailItem label="Tipo de demanda" value={selectedItem?.demandTypeDescription}></DetailItem>
+              <DetailItem label="Documento de" value={selectedItem?.demandFile}></DetailItem>
+              <DetailItem label="Monto" value={selectedItem?.demandAmount}></DetailItem>
+              <DetailItem label="Moneda" value={selectedItem?.currency}></DetailItem>
+              <DetailItem label="código core" value={selectedItem?.codeCore}></DetailItem>
+              <DetailItem label="Nombre del cliente" value={selectedItem?.clientName}></DetailItem>
+              <DetailItem label="Id abogado" value={selectedItem?.lawyerId}></DetailItem>
+              <DetailItem label="Abogado" value={selectedItem?.lawyerFullName}></DetailItem>
+              <DetailItem label="Id estado" value={selectedItem?.demandStatusId}></DetailItem>
+              <DetailItem label="Estado" value={selectedItem?.demandStatusDescription}></DetailItem>
+              <DetailItem label="Id tribunal" value={selectedItem?.courtId}></DetailItem>
+              <DetailItem label="Tribunal" value={selectedItem?.courtName}></DetailItem>
+              <DetailItem label="Fecha de presentación" value={selectedItem?.demandPresentationDate}></DetailItem>
+              <DetailItem label="Recuperado" value={selectedItem?.demandRecoveredValue}></DetailItem>
+              <DetailItem label="Activo" value={selectedItem?.isActive ? "Sí" : "No"}></DetailItem>
+              <DetailItem label="Fecha de creación" value={selectedItem?.dateCreated}></DetailItem>
+              <DetailItem label="Fecha de actualización" value={selectedItem?.dateUpdated}></DetailItem>
+              <DetailItem label="Id garantía" value={selectedItem?.warrantyId}></DetailItem>
+              <DetailItem label="Garantía" value={selectedItem?.warrantyDescription}></DetailItem>
+              <DetailItem label="Id sucursal" value={selectedItem?.branchId}></DetailItem>
+              <DetailItem label="Sucursal" value={selectedItem?.branchName}></DetailItem>
             </div>
           )}
         </div>
       )}
       {selectedItem && (
         <div>
-          <PageSubtitle text={`Actuaciones demanda N°. ${selectedItem.claimId}`}>
+          <PageSubtitle text={`Actuaciones demanda N°. ${selectedItem.demandId}`}>
             <Button
               variant="outline"
               className="cursor-pointer bg-primary text-white"
@@ -104,6 +106,7 @@ export const Claims = () => {
         </div>
       )}
       {showModalAddAction && <ModalAdd onClose={() => setShowModalAddAction(false)} />}
+      {selectedItem?.demandActionId && <ModalEdit onClose={() => cleanSelectedItem()} />}
     </PageLayout>
   );
 };
