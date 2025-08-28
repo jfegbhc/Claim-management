@@ -1,0 +1,42 @@
+.rbc-header {
+  color: white;
+  font-size: 14px !important;
+
+  height: 36px !important;
+  background: rgb(153, 67, 77);
+}
+
+.rbc-allday-cell {
+  display: none;
+}
+
+.rbc-today {
+  background-color: rgba(168, 80, 90, 0.1) !important;
+}
+
+.rbc-time-header-cell .rbc-today {
+  background-color: var(--primary-color) !important;
+}
+
+/* Todos los botones */
+.rbc-toolbar button {
+  background-color: #ffffff;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  margin: 2px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+/* Botón activo (e.g., vista actual) */
+.rbc-toolbar button.rbc-active {
+  background-color: var(--secondary-color);
+  color: white;
+  border-color: var(--secondary-color);
+}
+
+/* Al pasar el mouse */
+.rbc-toolbar button:hover {
+  background-color: #e0e0e0;
+}

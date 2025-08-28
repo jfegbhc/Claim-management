@@ -12,6 +12,7 @@ import { ButtonBox } from "@/components/common/ButtonBox";
 import ModalAdd from "@/pages/agenda/Components/ModalAdd";
 import { events } from "@/pages/agenda/data/events";
 import ModalEdit from "@/pages/agenda/Components/ModalEdit";
+import "./styles/calendar.css";
 
 export const Agenda = () => {
   // @ts-ignore
@@ -24,9 +25,10 @@ export const Agenda = () => {
 
   const eventStyleGetter = () => {
     const style = {
-      backgroundColor: "rgb(134, 38, 51)",
-      borderRadius: "0px",
-      opacity: 0.8,
+      backgroundColor: "rgb(141, 119, 121)",
+      border:"none",
+      borderRadius: "10px",
+      opacity: 1,
       color: "white",
     };
 
