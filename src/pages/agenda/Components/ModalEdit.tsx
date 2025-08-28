@@ -176,7 +176,7 @@ export default function ModalEdit({ onClose }: IModalProps) {
                 title="Agregar"
                 variant="default"
                 onClick={() => onAddEmail()}
-                disabled={!emailValue && !editionEnable}
+                disabled={!emailValue || !editionEnable}
               />
             </div>
             <div className="space-y-3">

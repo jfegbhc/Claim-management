@@ -16,7 +16,12 @@ export function EmailItem({
   showDeleteIcon = false,
 }: IEmailItemProps) {
   return (
-    <div className={cn("flex gap-1 p-3 items-center bg-[#d6afaf] border rounded-3xl  w-fit", className)}>
+    <div
+      className={cn(
+        "flex gap-1 p-3 items-center bg-[#d6afaf] border rounded-3xl w-fit animate__animated animate__bounceIn animate__zoomIn",
+        className
+      )}
+    >
       <p className="text-[10px] font-bold leading-snug break-words">{name + " |"}</p>
       <span className="text-[10px] text-txt-secondary dark:text-txt-tertiary-dark leading-snug break-words">
         {email}
