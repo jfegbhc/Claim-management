@@ -10,7 +10,10 @@ import { actionsColumns } from "@/pages/claims-management/components/data-table/
 import { DetailItem } from "@/components/common/DetailItem";
 import { useState } from "react";
 import ModalAdd from "@/pages/claims-management/components/modals/ModalAdd";
-import ModalEdit from "@/pages/claims-management/components/modals/ModalEdit"; 
+import ModalEdit from "@/pages/claims-management/components/modals/ModalEdit";
+import { CommonSeparator } from "@/components/common/Separator";
+import { endorsementColumns } from "@/pages/claims-management/components/data-table/EndorsmentColumns";
+import { productColumns } from "@/pages/claims-management/components/data-table/ProductColumns";
 
 export const Claims = () => {
   const [showActions, setShowActions] = useState<Boolean>(false);
@@ -18,11 +21,13 @@ export const Claims = () => {
   const [showModalAddAction, setShowModalAddAction] = useState<Boolean>(false);
   const [showModalEditAction, setShowModalEditAction] = useState<Boolean>(false);
 
+  const { selectedItem, cleanSelectedItem } = useUiStore();
+
   const data = getData();
   const Claim = getActions()[0];
   const actions = Claim.demandActions;
-
-  const { selectedItem, cleanSelectedItem } = useUiStore();
+  const endorsements = selectedItem?.endorsements;
+  const products = selectedItem?.productJson;
 
   return (
     <PageLayout>
@@ -33,6 +38,15 @@ export const Claims = () => {
         showSearchInput
         searchInputPlaceholder="Filtrar abogados"
         searchInputColumnName="lawyerFullName"
+        HiddenColumns={{
+          demandStatusId: false,
+          courtId: false,
+          lawyerId: false,
+          warrantyId: false,
+          branchId: false,
+          codeCore: false,
+        }}
+        showColumnChooser
       />
       {selectedItem && (
         <div>
@@ -48,30 +62,36 @@ export const Claims = () => {
             </Button>
           </PageSubtitle>
           {showClaim && (
-            <div className="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 animate__animated animate__fadeIn">
-              <DetailItem label="Id de demanda" value={selectedItem?.demandId}></DetailItem>
-              <DetailItem label="Id tipo de demanda" value={selectedItem?.demandTypeId}></DetailItem>
-              <DetailItem label="Tipo de demanda" value={selectedItem?.demandTypeDescription}></DetailItem>
-              <DetailItem label="Documento de" value={selectedItem?.demandFile}></DetailItem>
-              <DetailItem label="Monto" value={selectedItem?.demandAmount}></DetailItem>
-              <DetailItem label="Moneda" value={selectedItem?.currency}></DetailItem>
-              <DetailItem label="código core" value={selectedItem?.codeCore}></DetailItem>
-              <DetailItem label="Nombre del cliente" value={selectedItem?.clientName}></DetailItem>
-              <DetailItem label="Id abogado" value={selectedItem?.lawyerId}></DetailItem>
-              <DetailItem label="Abogado" value={selectedItem?.lawyerFullName}></DetailItem>
-              <DetailItem label="Id estado" value={selectedItem?.demandStatusId}></DetailItem>
-              <DetailItem label="Estado" value={selectedItem?.demandStatusDescription}></DetailItem>
-              <DetailItem label="Id tribunal" value={selectedItem?.courtId}></DetailItem>
-              <DetailItem label="Tribunal" value={selectedItem?.courtName}></DetailItem>
-              <DetailItem label="Fecha de presentación" value={selectedItem?.demandPresentationDate}></DetailItem>
-              <DetailItem label="Recuperado" value={selectedItem?.demandRecoveredValue}></DetailItem>
-              <DetailItem label="Activo" value={selectedItem?.isActive ? "Sí" : "No"}></DetailItem>
-              <DetailItem label="Fecha de creación" value={selectedItem?.dateCreated}></DetailItem>
-              <DetailItem label="Fecha de actualización" value={selectedItem?.dateUpdated}></DetailItem>
-              <DetailItem label="Id garantía" value={selectedItem?.warrantyId}></DetailItem>
-              <DetailItem label="Garantía" value={selectedItem?.warrantyDescription}></DetailItem>
-              <DetailItem label="Id sucursal" value={selectedItem?.branchId}></DetailItem>
-              <DetailItem label="Sucursal" value={selectedItem?.branchName}></DetailItem>
+            <div>
+              <div className="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 animate__animated animate__fadeIn">
+                <DetailItem label="Id de demanda" value={selectedItem?.demandId} />
+                <DetailItem label="Id tipo de demanda" value={selectedItem?.demandTypeId} />
+                <DetailItem label="Tipo de demanda" value={selectedItem?.demandTypeDescription} />
+                <DetailItem label="Documento de" value={selectedItem?.demandFile} />
+                <DetailItem label="Monto" value={selectedItem?.demandAmount} />
+                <DetailItem label="Moneda" value={selectedItem?.currency} />
+                <DetailItem label="código core" value={selectedItem?.codeCore} />
+                <DetailItem label="Nombre del cliente" value={selectedItem?.clientName} />
+                <DetailItem label="Id abogado" value={selectedItem?.lawyerId} />
+                <DetailItem label="Abogado" value={selectedItem?.lawyerFullName} />
+                <DetailItem label="Id estado" value={selectedItem?.demandStatusId} />
+                <DetailItem label="Estado" value={selectedItem?.demandStatusDescription} />
+                <DetailItem label="Id tribunal" value={selectedItem?.courtId} />
+                <DetailItem label="Tribunal" value={selectedItem?.courtName} />
+                <DetailItem label="Fecha de presentación" value={selectedItem?.demandPresentationDate} />
+                <DetailItem label="Recuperado" value={selectedItem?.demandRecoveredValue} />
+                <DetailItem label="Activo" value={selectedItem?.isActive ? "Sí" : "No"} />
+                <DetailItem label="Fecha de creación" value={selectedItem?.dateCreated} />
+                <DetailItem label="Fecha de actualización" value={selectedItem?.dateUpdated} />
+                <DetailItem label="Id garantía" value={selectedItem?.warrantyId} />
+                <DetailItem label="Garantía" value={selectedItem?.warrantyDescription} />
+                <DetailItem label="Id sucursal" value={selectedItem?.branchId} />
+                <DetailItem label="Sucursal" value={selectedItem?.branchName} />
+              </div>
+              <CommonSeparator />
+              <DataTable columns={endorsementColumns} data={endorsements ?? []} />
+              <DataTable columns={productColumns} data={products ?? []} />
+              <div></div>
             </div>
           )}
         </div>
@@ -100,6 +120,8 @@ export const Claims = () => {
                 searchInputColumnName="demandActionDescription"
                 showDatePicker
                 datePickerColumnName="demandActionDate"
+                showFooter
+                showColumnChooser
               />
             </div>
           )}

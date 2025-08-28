@@ -26,7 +26,6 @@ export default function ModalEdit({ onClose }: IModalProps) {
     handleSubmit,
   } = useForm<TActionFormData>({
     resolver: zodResolver(actionInputValidationScheme),
-    // defaultValues: selectedItem as TActionFormData,
   });
 
   const disabled = Object.entries(errors).length > 0;

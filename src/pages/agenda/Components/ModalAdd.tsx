@@ -18,7 +18,7 @@ import SelectBox from "@/components/common/SelectBox";
 import { Urgencies } from "@/pages/agenda/data/urgencies";
 import { useUiStore } from "@/store/auth/ui.store";
 import { EmailContainer } from "@/pages/agenda/Components/EmailContainer";
-import type { IEmail } from "@/pages/agenda/interfaces/Email";
+import type { IEmail } from "@/pages/agenda/interfaces/email";
 import type { TFormEvent } from "@/pages/agenda/interfaces/types";
 
 interface IModalProps {

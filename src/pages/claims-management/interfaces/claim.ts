@@ -25,11 +25,11 @@ export interface IClaim {
   branchId: number;
   branchName: string;
   demandActions?: IAction[];
-  productJson: productJson[];
-  endorsements?: endorsement[];
+  productJson?: IProductJson[];
+  endorsements?: IEndorsement[];
 }
 
-interface productJson {
+export interface IProductJson {
   productNumber: string;
   currency: string;
   balance: number;
@@ -38,7 +38,7 @@ interface productJson {
   productTypeId: number;
 }
 
-interface endorsement {
+export interface IEndorsement {
   demandId: number;
   codClient?: number;
   endorsementName?: string;

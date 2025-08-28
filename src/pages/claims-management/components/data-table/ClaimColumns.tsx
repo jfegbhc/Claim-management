@@ -16,8 +16,6 @@ import { DataTableColumnHeader } from "@/components/ui/data-table-column-header"
 import { Checkbox } from "@/components/ui/checkbox";
 import { useUiStore } from "@/store/auth/ui.store";
 import type { IClaim } from "@/pages/claims-management/interfaces/claim";
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
 
 export const columns: ColumnDef<IClaim>[] = [
   {

@@ -1,6 +1,6 @@
 import Icon from "@/assets/icons/Icon";
 import { cn } from "@/lib/utils";
-import type { IEmail } from "@/pages/agenda/interfaces/Email";
+import type { IEmail } from "@/pages/agenda/interfaces/email";
 
 interface IEmailItemProps extends IEmail {
   onDelete?: (email: string) => void;
