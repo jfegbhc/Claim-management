@@ -12,8 +12,9 @@ import { useState } from "react";
 import ModalAdd from "@/pages/claims-management/components/modals/ModalAdd";
 import ModalEdit from "@/pages/claims-management/components/modals/ModalEdit";
 import { CommonSeparator } from "@/components/common/Separator";
-import { endorsementColumns } from "@/pages/claims-management/components/data-table/EndorsmentColumns";
 import { productColumns } from "@/pages/claims-management/components/data-table/ProductColumns";
+import { endorsementColumns } from "@/pages/claims-management/components/data-table/EndorsementColumns";
+import FormLabel from "@/components/common/FormLabel";
 
 export const Claims = () => {
   const [showActions, setShowActions] = useState<Boolean>(false);
@@ -47,6 +48,7 @@ export const Claims = () => {
           codeCore: false,
         }}
         showColumnChooser
+        showPagination
       />
       {selectedItem && (
         <div>
@@ -89,7 +91,10 @@ export const Claims = () => {
                 <DetailItem label="Sucursal" value={selectedItem?.branchName} />
               </div>
               <CommonSeparator />
+              <FormLabel label="Avales del cliente" optional />
               <DataTable columns={endorsementColumns} data={endorsements ?? []} />
+              <CommonSeparator />
+              <FormLabel label="Productos de la demanda" optional />
               <DataTable columns={productColumns} data={products ?? []} />
               <div></div>
             </div>
@@ -122,6 +127,7 @@ export const Claims = () => {
                 datePickerColumnName="demandActionDate"
                 showFooter
                 showColumnChooser
+                showPagination
               />
             </div>
           )}

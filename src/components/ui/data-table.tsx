@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -33,6 +34,8 @@ interface DataTableProps<TData, TValue> {
   HiddenColumns?: Record<string, boolean>;
   showFooter?: boolean;
   showColumnChooser?: boolean;
+  showPagination?: boolean;
+  className?: string;
 }
 
 export function DataTable<TData, TValue>({
@@ -44,6 +47,8 @@ export function DataTable<TData, TValue>({
   HiddenColumns = {},
   showFooter = false,
   showColumnChooser = false,
+  showPagination = false,
+  className = "",
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -67,14 +72,14 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <div>
-      <div className="flex items-center py-4 gap-5">
+    <div className={cn("mb-3 py-4", className)}>
+      <div className="flex items-center gap-5 space-y-3">
         {showSearchInput && (
           <Input
             placeholder={searchInputPlaceholder}
             value={(table.getColumn(searchInputColumnName)?.getFilterValue() as string) ?? ""}
             onChange={(event) => table.getColumn(searchInputColumnName)?.setFilterValue(event.target.value)}
-            className="max-w-sm"
+            className="max-w-sm bg-card text-card-foreground"
           />
         )}
         {showColumnChooser && (
@@ -105,7 +110,7 @@ export function DataTable<TData, TValue>({
         )}
       </div>
       <div className="overflow-hidden rounded-md border">
-        <Table>
+        <Table className="bg-card text-card-foreground">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -152,14 +157,21 @@ export function DataTable<TData, TValue>({
           </TableFooter>
         </Table>
       </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
-        <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
-          Previous
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
-          Next
-        </Button>
-      </div>
+      {showPagination && (
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            Previous
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

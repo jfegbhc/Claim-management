@@ -95,7 +95,7 @@ export default function ModalEdit({ onClose }: IModalProps) {
 
   return (
     <Modal
-      title={editionEnable ? "Edición de evento" : "Detalle del evento"}
+      title={editionEnable ? "Edición del evento" : "Detalle del evento"}
       onClose={onClose}
       showCloseIcon
       className="md:w-[50vw] lg:w-[35vw]"

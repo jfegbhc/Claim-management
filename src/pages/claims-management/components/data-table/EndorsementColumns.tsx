@@ -17,4 +17,8 @@ export const endorsementColumns: ColumnDef<IEndorsement>[] = [
     accessorKey: "identityNumber",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Número de identidad" />,
   },
+  {
+    accessorKey: "endorsementName",
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Nombre" />,
+  },
 ];
